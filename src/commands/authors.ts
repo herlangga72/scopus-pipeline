@@ -23,7 +23,7 @@ export type AuthorCommandOptions = {
   headless?: boolean;
 };
 
-async function resolveAuthorIds(options: AuthorCommandOptions): Promise<string[]> {
+export async function resolveAuthorIds(options: AuthorCommandOptions): Promise<string[]> {
   const seedPath = options.ids ?? options.seed;
   if (seedPath) {
     return readIds(seedPath);

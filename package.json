@@ -16,6 +16,7 @@
     "authors:profiles": "bun run src/cli.ts authors profiles",
     "authors:documents": "bun run src/cli.ts authors documents",
     "authors:all": "bun run src/cli.ts authors all",
+    "emails:fetch": "bun run src/cli.ts emails",
     "journals:fetch": "bun run src/cli.ts journals fetch",
     "format-data": "bun run src/cli.ts format-data",
     "format-data:authors": "bun run src/cli.ts format-data authors",

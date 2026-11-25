@@ -4,6 +4,7 @@ import { logger } from "./lib/logger.ts";
 import { runDoctor } from "./commands/doctor.ts";
 import { runLogin } from "./commands/login.ts";
 import { runAuthorDocuments, runAuthorProfiles, runAuthorsAll } from "./commands/authors.ts";
+import { runEmailsFetch } from "./commands/emails.ts";
 import { runJournalsFetch } from "./commands/journals.ts";
 import { runFormatAll, runFormatAuthors, runFormatJournals } from "./commands/format-data.ts";
 import { runAffiliationReport } from "./report.ts";
@@ -132,6 +133,13 @@ program
   });
 
 const authors = program.command("authors").description("author profile and document collection");
+
+applyAuthorOptions(
+  program
+    .command("emails")
+    .description("resolve author emails via multi-pipe cascade (profile -> openalex -> doc-details)")
+    .option("--sources <list>", "comma-separated pipes: profile,openalex,doc-details", "profile,openalex,doc-details"),
+).action(runEmailsFetch);
 applyAuthorOptions(authors.command("profiles").description("fetch author profiles through the author GraphQL gateway")).action(
   async (options) => {
     await runAuthorProfiles(options);
